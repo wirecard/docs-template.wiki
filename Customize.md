@@ -4,7 +4,8 @@
 In order to include a custom logo, simply replace the file `content/images/logo.png`.
 
 ## Style
-You can either change the CSS files directly, or use the [SASS/SCSS pipeline](style/) in `style/`.
+You can either change the CSS files directly,
+or use the [SASS/SCSS pipeline](https://github.com/wirecard/docs-template/tree/master/style) in `style/`.
 
 | **File**                  | **Usage**                |
 |---------------------------|--------------------------|
