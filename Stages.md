@@ -30,7 +30,7 @@ Runs _Pre Processing_, defined by `BaseProcess`es in `lib/pre.d`:
 * Combine and transpile Javascript: Transpile new ES features to increase cross-browser compatibility
 and combine all Javascript tags (that are not marked `noblob`) into one blob file for faster loading.
 
-To create your own processes, refert to [Custom Processes](CustomProcesses).
+To create your own processes, refer to [Custom Processes](CustomProcesses).
 
 ## Build
 **Command**: `rake docs:build`
