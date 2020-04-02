@@ -9,23 +9,24 @@ First, some boilerplate code:
 ```ruby
 # frozen_string_literal: true
 
-require_relative '../extension_manager.rb'
-require_relative '../base_extension.rb'
+require 'extension_manager'
+require 'base_extension'
 
-module Toolchain
-  class CustomExtension < BaseExtension
+module Custom
+  class HelloWorld < ::Toolchain::BaseExtension
     def run(adoc)
       original = adoc.original
       parsed = adoc.parsed
       attributes = adoc.attributes
       
       # run your code
+      puts "Hello #{adoc.original.attr('docfile')}"
     end
   end
 end
 
-Toolchain::ExtensionManager.instance.register(
-  Toolchain::CustomExtension.new
+::Toolchain::ExtensionManager.instance.register(
+  Custom::HelloWorld.new
 )
 ```
 
@@ -42,3 +43,24 @@ Once this is done and the extension has been placed in the `extensions.d` folder
 the toolchain will use this extension during the **Test** stage.
 
 **NOTE:** The extension **must** be included in ``config.yaml`` in order to be loaded (see [Config](Config)).
+
+## Errors
+If your extensions checks for errors or warnings, use `create_error` to create an error and return all errors as list:
+
+```ruby
+def run(adoc)
+  original = adoc.original
+  parsed = adoc.parsed
+  attributes = adoc.attributes
+  errors = []
+
+  # run your code
+  # ...
+  errors << create_error(
+    msg: msg,
+    location: Location.new(adoc.original.attr('docfile'), nil)
+  )
+  # ...
+  return errors
+end
+```

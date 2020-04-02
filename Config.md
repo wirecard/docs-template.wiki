@@ -14,6 +14,19 @@ This sections provides an overview over the different settings in `config.yaml`.
 * `build.dir` is the build directory for the toolchain.
 * `build.html.dir` is the output directory for the converted HTML documents and assets.
 
+### Custom
+`custom.dir` is the directory holding custom extensions and processes.
+The folder structure must be:
+```
+{custom.dir}
+- extensions.d
+-- extension.rb
+- pre.d
+-- process.rb
+- post.d
+-- process.rb
+```
+
 ### Extensions and Processes
 Both extensions and processes can be enabled/disabled selectively.
 To enable an extension, add the name of the extension (the class name without modules) to `extensions.enable`.
@@ -64,6 +77,11 @@ build:
   html:
     # HTML dir: output of the asciidoctor build
     dir: /tmp/build/html
+
+# Custom directory for content defined
+# extensions and processes
+custom:
+  dir: custom
 
 # Enable extensions
 # List of extension class names which will be loaded

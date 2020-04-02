@@ -9,25 +9,27 @@ First, some boilerplate code:
 ```ruby
 # frozen_string_literal: true
 
-require_relative '../base_process.rb'
-require_relative '../utils/paths.rb'
-require_relative '../log/log.rb'
+require 'base_process'
+require 'utils/paths'
+require 'log/log'
 
-module Toolchain
-  class CustomProcess < BaseProcess
-    def initialize(priority = 100)
-      super(priority)
-      @testvar = 'test'
-    end
+module Custom
+  module Post
+    class HelloWorld < ::Toolchain::BaseProcess
+      def initialize(priority = 100)
+        super(priority)
+        @testvar = 'test'
+      end
 
-    def run
-      log('Test Process')
+      def run
+        log('HelloWorld', 'Test Post Process')
+      end
     end
   end
 end
 
-Toolchain::PostProcessManager.instance.register(
-  Toolchain::Post::CustomProcess.new
+::Toolchain::PostProcessManager.instance.register(
+  Custom::Post::HelloWorld.new
 )
 ```
 
