@@ -19,5 +19,6 @@ For the deployment to S3, some environment variables must be supplied:
 * `AWS_SECRET_ACCESS_KEY`
 * `AWS_REGION`
 * `AWS_S3_BUCKET`
+
 If using the `AssumeRole` functionality for the AWS CLI action:
 * `AWS_ROLE_TO_ASSUME`
