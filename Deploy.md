@@ -7,13 +7,17 @@ or use our own deployment workflow for S3 [wirecard/s3-deploy](https://github.co
 
 For other platforms, simply search the marketplace for a solution.
 
-## Wirecard/S3
+This repository uses the [official AWS CLI](https://github.com/aws/aws-cli) action provided by Amazon and a custom [deploy script](https://github.com/wirecard/docs-template/blob/master/.scripts/deploy.sh).
+You can find the configuration [here](https://github.com/wirecard/docs-template/blob/master/.github/workflows/build.yml).
 
-We recomment you use our own deployment workflow for S3 [wirecard/s3-deploy](https://github.com/wirecard/s3-deploy/).
+## AWS S3
+In order to use **any** deploy action for AWS S3, you need the following secrets set in your repository.
 
-### Secrets
+## Secrets
 For the deployment to S3, some environment variables must be supplied:
 * `AWS_ACCESS_KEY_ID`
 * `AWS_SECRET_ACCESS_KEY`
 * `AWS_REGION`
 * `AWS_S3_BUCKET`
+If using the `AssumeRole` functionality for the AWS CLI action:
+* `AWS_ROLE_TO_ASSUME`
